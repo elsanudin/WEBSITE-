@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Todo Sederhana</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Todo Sederhana</h1>
+
+  <form method="post" action="{{ url_for('index') }}">
+    <input type="text" name="title" placeholder="Tambah item..." required>
+    <button type="submit">Tambah</button>
+  </form>
+
+  <ul>
+    {% for item in items %}
+      <li>
+        {{ item.title }}
+        <form method="post" action="{{ url_for('delete', item_id=item.id) }}" style="display:inline">
+          <button type="submit">Hapus</button>
+        </form>
+      </li>
+    {% else %}
+      <li>Belum ada item.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
